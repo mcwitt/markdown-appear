@@ -1,0 +1,13 @@
+; -*- mode: emacs-lisp; lexical-binding: t -*-
+
+(eldev-use-package-archive 'gnu-elpa)
+(eldev-use-package-archive 'melpa)
+
+;; markdown-mode is a hard dependency (declared in Package-Requires) and is
+;; pulled from the archives above for compilation and tests.
+
+;; Lint with package-lint and checkdoc.
+(eldev-add-extra-dependencies 'lint 'package-lint)
+
+;; Treat byte-compile warnings as errors in CI.
+(setf eldev-build-treat-warnings-as-errors t)
